@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Our Products</h2>
+<p>Explore our selection below and use the search bar to find what you need.</p>
+
+<form method="GET" action="{{ url_for('products') }}">
+    <input type="text" name="search" placeholder="Search products..." value="{{ search_query or '' }}">
+    <button type="submit">Search</button>
+</form>
+
+<br>
+
+{% if search_query %}
+    <p><strong>Search results for: "{{ search_query }}"</strong></p>
+{% endif %}
+
+{% if products %}
+    <table class="products-table">
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Quantity Available</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product['product_name'] }}</td>
+                <td>{{ product['product_description'] }}</td>
+                <td>${{ "%.2f"|format(product['price']) }}</td>
+                <td>{{ product['quantity_available'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No products found{% if search_query %} matching "{{ search_query }}"{% endif %}.</p>
+{% endif %}
+
+<br>
+<img src="{{ url_for('static', filename='products.jpg') }}" alt="Products Image" width="250">
+{% endblock %}

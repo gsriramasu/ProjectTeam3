@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<title>Suzanne's Hot Stuff</title>
+</head>
+<body>
+<nav>
+<a href="{{ url_for('home') }}">Home</a>
+<a href="{{ url_for('form') }}">Form</a>
+<a href="{{ url_for('products') }}">Products</a>
+<a href="{{ url_for('feedback') }}">Feedback</a>
+<a href="{{ url_for('about') }}">About</a>
+</nav>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer>
+<p>© 2025 gsriram</p>
+</footer>
+</body>
+</html>

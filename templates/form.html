@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Feedback Form</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<form method="POST" action="{{ url_for('form') }}">
+    <label>Name: *</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Email: *</label><br>
+    <input type="email" name="email" required><br><br>
+
+    <label>Rate Us: *</label><br>
+    <label><input type="radio" name="rating" value="good" required> Good</label><br>
+    <label><input type="radio" name="rating" value="average"> Average</label><br>
+    <label><input type="radio" name="rating" value="poor"> Poor</label><br><br>
+
+    <label>What do you like?</label><br>
+    <label><input type="checkbox" name="likes" value="products"> Products</label><br>
+    <label><input type="checkbox" name="likes" value="service"> Service</label><br>
+    <label><input type="checkbox" name="likes" value="website"> Website</label><br><br>
+
+    <label>Comments:</label><br>
+    <textarea name="comments" rows="4"></textarea><br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<img src="{{ url_for('static', filename='form.jpg') }}" alt="Form Image" width="250">
+{% endblock %}

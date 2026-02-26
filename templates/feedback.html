@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Customer Feedback</h2>
+<p>View all submitted feedback from our customers.</p>
+
+{% if feedback_list %}
+    <table class="products-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Rating</th>
+                <th>Likes</th>
+                <th>Comments</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for feedback in feedback_list %}
+            <tr>
+                <td>{{ feedback['name'] }}</td>
+                <td>{{ feedback['email'] }}</td>
+                <td>{{ feedback['rating'].capitalize() }}</td>
+                <td>{{ feedback['likes'] }}</td>
+                <td>{{ feedback['comments'] or 'N/A' }}</td>
+                <td>{{ feedback['submission_date'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No feedback submitted yet.</p>
+{% endif %}
+
+{% endblock %}

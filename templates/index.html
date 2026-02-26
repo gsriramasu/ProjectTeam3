@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Welcome to Suzanne's Hot Stuff</h1>
+<p>We provide outstanding services and high-quality products for all our customers.</p>
+
+<h3>What We Offer</h3>
+<p>Discover our extensive collection of premium hot sauces, from mild and flavorful to extreme heat varieties. Whether you're a spice enthusiast or just starting your hot sauce journey, we have the perfect product for you.</p>
+
+<h3>Featured Products</h3>
+<p>Check out our <a href="{{ url_for('products') }}">products page</a> to browse our full selection and use our search feature to find exactly what you're looking for.</p>
+
+<h3>Share Your Feedback</h3>
+<p>We value your opinion! Visit our <a href="{{ url_for('form') }}">feedback form</a> to let us know how we're doing.</p>
+
+<img src="{{ url_for('static', filename='home.jpg') }}" alt="Company Image" width="300">
+{% endblock %}
